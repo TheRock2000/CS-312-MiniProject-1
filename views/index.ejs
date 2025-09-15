@@ -1,9 +1,11 @@
 <%- include('partials/header') %>
 
+<!--Main page for blog site. Shows all created posts-->
 <div class="container mt-4">
     <h1>This is the Blogpost website.</h1>
     <h2>Tell us something!</h2>
 
+    <!--Submission form when creating a post-->
     <form action="/submit" method="post">
         <div>
             <input type="text" name="userName" placeholder="Your name" class="form-control mb-2">
@@ -13,6 +15,7 @@
         </div>
     </form>
 
+    <!--EJS code to render onto page any saved posts server side-->
     <% if(posts.length > 0){%>
         <h2>Blog Posts:</h2>
             <% posts.forEach(function(post) { %>
