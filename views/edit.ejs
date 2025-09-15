@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<div class="container mt-4 bg-warning-subtle">
+    
+    <h1>Edit post</h1>
+    <form action="/edit/<%= post.uid %>" method="post">
+        <div>
+            <input type="text" name="userName" value="<%= post.userName %>" required class="form-control mb-2">
+            <input type="text" name="title" value="<%= post.title %>" required class="form-control mb-2">
+            <textarea name="userInput" rows="5" cols="40" required class="form-control mb-2"><%= post.userInput %></textarea>
+            <button type="submit" class="btn btn-secondary">Update</button>
+        </div>
+    </form>
+    
+</div>
+<%- include('partials/footer') %>

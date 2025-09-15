@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <h1>This is the Blogpost website.</h1>
+    <h2>Tell us something!</h2>
+
+    <form action="/submit" method="post">
+        <div>
+            <input type="text" name="userName" placeholder="Your name" class="form-control mb-2">
+            <input type="text" name="title" placeholder="Title of Post" class="form-control mb-2">
+            <textarea name="userInput" rows="5" cols="40" placeholder="Blog about something..." class="form-control mb-2"></textarea>
+            <button type="submit" class="btn btn-primary">submit</button>
+        </div>
+    </form>
+
+    <% if(posts.length > 0){%>
+        <h2>Blog Posts:</h2>
+            <% posts.forEach(function(post) { %>
+                <div class="container mt-4 p-3 border rounded">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <strong><%= post.title %></strong><br>
+                            <em>by <%= post.userName %> on <%= post.timestamp %></em>
+                            <p><%= post.userInput %></p>
+                            <form action="/edit/<%= post.uid %>" method="get" style="display:inline;">
+                                <button type="submit" class="btn btn-secondary">Edit</button>
+                            </form>
+                            <form action="/delete/<%= post.uid %>" method="get" style="display: inline;">
+                                <button type="submit" class="btn btn-secondary">Delete post</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+    <% })} %>
+</div>
+
+<%- include('partials/footer') %>
